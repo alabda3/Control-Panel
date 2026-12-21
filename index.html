@@ -486,7 +486,7 @@ const RECEIPT_CSS = `
 const receiptCssElement=document.createElement('style');receiptCssElement.textContent=RECEIPT_CSS;document.head.appendChild(receiptCssElement);
 function receiptEscape(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function receiptMoney(value){return Number(value||0).toLocaleString('en-US')+' IQD'}
-function receiptDate(value){const d=value?new Date(value):new Date();return Number.isNaN(d.getTime())?'—':d.toLocaleString('ar-IQ',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function receiptDate(value){const d=value?new Date(value):new Date();return Number.isNaN(d.getTime())?'—':d.toLocaleString('ar-IQ-u-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
 function receiptMarkup(info){
   const rows=Array.isArray(info.items)?info.items:[];
   const subtotal=rows.length?rows.reduce((sum,it)=>sum+(Number(it.unit_price)||0)*(Number(it.quantity)||0),0):null;
@@ -737,10 +737,10 @@ function renderWeeklyOrderChart(){
     const wrap=node('div','');wrap.className='chartBarWrap';
     const bar=node('div','');bar.className='chartBar';bar.style.height=(value?Math.max(5,(value/max)*100):2)+'%';
     if(!value)bar.dataset.empty='true';
-    bar.title=d.toLocaleDateString('ar-IQ')+' — '+money(value);
+    bar.title=d.toLocaleDateString('ar-IQ-u-nu-latn')+' — '+money(value);
     wrap.append(bar);
     const amount=node('div',value?(value>=1000?Math.round(value/1000)+' ألف':String(value)):'0');amount.className='chartValue';
-    const label=node('div',d.toLocaleDateString('ar-IQ',{weekday:'short'}));label.className='chartDayLabel';
+    const label=node('div',d.toLocaleDateString('ar-IQ-u-nu-latn',{weekday:'short'}));label.className='chartDayLabel';
     day.append(amount,wrap,label);return day;
   }));
 }
@@ -944,7 +944,7 @@ function renderOrders(){
       ['الهاتف',o.phone],
       ['العنوان',o.province+' / '+o.district+' / '+o.address],
       ['الملاحظات',o.notes||'—'],
-      ['التاريخ',new Date(o.created_at).toLocaleString('ar-IQ')]
+      ['التاريخ',new Date(o.created_at).toLocaleString('ar-IQ-u-nu-latn')]
     ]){
       card.append(node('p',label+': '+v));
     }  
@@ -1190,7 +1190,7 @@ $('sidebarBackdrop').onclick=()=>setSidebarOpen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSidebarOpen(false)});
 $('quickAddProduct').onclick=()=>{tab('catalog');$('productForm').elements.name.focus({preventScroll:true});$('productForm').scrollIntoView({behavior:'smooth',block:'start'})};
 $('allOrdersQuick').onclick=()=>tab('orders');
-$('adminCurrentDate').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',month:'long',day:'numeric'});
+$('adminCurrentDate').textContent=new Date().toLocaleDateString('ar-IQ-u-nu-latn',{weekday:'long',month:'long',day:'numeric'});
 
 
 // ===== واجهة الموظف: قراءة الطلبات وتثبيت «قيد الانتظار» فقط =====
@@ -1261,7 +1261,7 @@ function renderStaffOrders(){
     head.append(name,status);
     const details=node('div','');details.className='staffDetails';
     for(const [label,value,full] of [
-      ['رقم الهاتف',o.phone,false],['تاريخ الطلب',new Date(o.created_at).toLocaleString('ar-IQ'),false],
+      ['رقم الهاتف',o.phone,false],['تاريخ الطلب',new Date(o.created_at).toLocaleString('ar-IQ-u-nu-latn'),false],
       ['عنوان التوصيل',[o.province,o.district,o.address].filter(Boolean).join(' / '),true],
       ['ملاحظات الزبون',o.notes||'—',true]
     ]){
@@ -1366,10 +1366,10 @@ async function refreshVisitorStats(){
  if(!isAdmin || $('adminContent').classList.contains('hidden'))return;
  if(error || !data)throw error||new Error('No data');
  const cards=[['total','إجمالي الزوار'],['active','المتواجدون الآن'],['today','زوار اليوم'],['week','آخر 7 أيام'],['month','الشهر الحالي']];
- $('visitorMetrics').replaceChildren(...cards.map(([key,label])=>{const card=node('div');card.className='metric';const title=node('div',label);title.className='metricTitle';const value=node('strong',Number(data[key]).toLocaleString('ar-IQ'));value.style.fontSize='28px';card.append(title,value);return card;}));
+ $('visitorMetrics').replaceChildren(...cards.map(([key,label])=>{const card=node('div');card.className='metric';const title=node('div',label);title.className='metricTitle';const value=node('strong',Number(data[key]).toLocaleString('ar-IQ-u-nu-latn'));value.style.fontSize='28px';card.append(title,value);return card;}));
  const daily=data.daily||[],max=Math.max(1,...daily.map(x=>Number(x.count)));
  $('visitorChart').replaceChildren(...daily.map(x=>{const row=node('div');row.style.cssText='display:grid;grid-template-columns:100px 1fr 45px;gap:8px;align-items:center';const track=node('div');track.style.cssText='height:12px;background:rgba(128,128,128,.18);border-radius:8px;overflow:hidden';const bar=node('div');bar.style.cssText='height:100%;background:#18bfa5;border-radius:8px;width:'+(100*Number(x.count)/max)+'%';track.append(bar);row.append(node('span',x.day),track,node('span',String(x.count)));return row;}));
- $('visitorStatus').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-IQ',{timeZone:'Asia/Baghdad'});
+ $('visitorStatus').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-IQ-u-nu-latn',{timeZone:'Asia/Baghdad'});
  }catch(e){$('visitorStatus').textContent='تعذر تحديث الإحصائيات؛ تحقق من تثبيت SQL والاتصال.';}finally{visitorStatsBusy=false;}
 }
 $('refreshAdminPage').addEventListener('click',()=>window.location.reload());
