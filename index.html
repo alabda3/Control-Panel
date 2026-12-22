@@ -378,29 +378,13 @@ body.admin-mode #categoryDialog{background:var(--nl-card);color:var(--nl-ink);bo
 #categoryDialog input:not([type=radio]),#categoryDialog select{background:var(--nl-bg,var(--laser-deep,#fff));color:inherit}
 #catIcons label{color:inherit}
 #catManager .catEntry button{width:auto;white-space:nowrap;padding-inline:10px}
-</style><style>#monitorTab,#vaPlayer,#vaNotice{background:#09152b;color:#edf4ff;border:1px solid #30425c;border-radius:20px;padding:clamp(10px,2vw,24px);font:14px/1.7 Tahoma,Arial,sans-serif;min-width:0;max-width:100%}
-#monitorTab :is(h2,h3),#vaNotice strong{color:#ffcf70;margin:8px 0}
-#monitorTab small,#vaStatus{color:#afc3de;font-size:12px}
-#monitorTab :is(button,select,input),#vaNotice button,#vaChange{font:inherit;width:auto;min-width:0;max-width:100%;height:auto;padding:8px 12px;border-radius:10px;background:#152946;color:#fff;border:1px solid #42597a;cursor:pointer}
-#monitorTab :is(button:hover,#vaCSV,#vaPlay),#vaNotice #vaYes{background:#ffd074;color:#09152b}
-.vaHead,.vaFlex{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0}.vaHead{justify-content:space-between}
-#monitorTab label{color:#dce6f5;min-width:0;display:grid}
-#vaStats,.vaPair{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:14px 0}
-#vaStats{grid-template-columns:repeat(auto-fit,minmax(min(45%,145px),1fr))}
-.vaBox,#vaStats>div{padding:14px;background:#101f39;border:1px solid #253a59;border-radius:16px;margin-bottom:14px;min-width:0;overflow:auto}
-#vaStats>div{margin:0;color:#bdcee6}#vaStats b{display:block;font-size:24px;color:#fff}#vaStats>div:first-child b,.vaOn{color:#46e6aa}.vaOff{color:#a5adbc}
-#monitorTab table{border-collapse:collapse;width:100%;color:#eef4ff;font-size:13px}
-#monitorTab :is(td,th){text-align:right;padding:10px;border-bottom:1px solid #293c58;white-space:nowrap;background:transparent;color:inherit}
-#monitorTab th{color:#ffcf70}
-#vaTrend{display:flex;gap:6px;align-items:end;overflow:auto;min-height:40px}
-#vaTrend button{flex:1;min-width:66px;background:transparent;border:0;font-size:11px;padding:4px;color:white}#vaTrend i{display:block;border-radius:6px 6px 0 0;background:linear-gradient(#ffd376,#b77b27);margin:5px auto;width:68%}
-#vaPlayer{width:min(94vw,470px);max-height:90dvh}#vaPlayer::backdrop{background:#020711bd}
-#vaScene,#vaMap canvas{display:block;background:#071124;border-radius:12px;width:100%}#vaScene{position:relative;height:34vh;overflow:hidden}
-#vaStage{padding:16px;text-align:center;white-space:pre-line}#vaStage div{display:inline-grid;width:45%;margin:2%;height:88px;place-items:center;background:#203553;border-radius:10px;overflow:hidden}
-#vaDot{position:absolute;width:20px;height:20px;border-radius:50%;background:#ffc658;box-shadow:0 0 0 10px #ffcb5355;transform:translate(-50%,-50%)}
-#vaPlayer #vaSeek{width:100%;accent-color:#ffd074}
-#vaNotice{position:fixed;z-index:999999;inset:auto 50% calc(90px + env(safe-area-inset-bottom)) auto;transform:translateX(50%);width:min(94vw,490px);max-height:60dvh;overflow:auto;box-shadow:0 12px 60px #0009}
-#vaNotice[hidden]{display:none!important}#vaNotice button{margin:6px}
+</style><style>
+#monitorTab{padding:16px;background:#09152b;color:#eef4ff;border-radius:18px}
+#monitorTab h2,#monitorTab h3{color:#ffd074}
+#vaStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+#monitorTab #vaStats .metric{background:#152946;color:white;padding:12px;border-radius:12px}
+#vaStats strong{font-size:22px}
+#monitorTab #vaCSV{background:#ffd074;color:#09152b;border-radius:10px;padding:8px 14px}
 </style></head><body><header><div class="bar"><div class="brand"><img src="./assets/logo.jpg" alt="شعار الإبداع"><span id="brandName">الإبداع للنقش بالليزر</span></div><div class="actions"><a href="https://store-mf5.pages.dev/" target="_blank" rel="noopener noreferrer" style="color:#1b6f9b;text-decoration:none;font-weight:bold">عرض المتجر ↗</a><button class="soft small hidden" id="homeBtn">المتجر</button><button class="soft small hidden" id="cartBtn">🛒 <span id="cartCount">0</span></button><button class="dark small hidden" id="adminBtn">الإدارة</button></div></div></header><main class="wrap">
 <section id="shopPage"><div class="hero"><h1 id="heroName">الإبداع للنقش بالليزر</h1><p id="subtitle">هدايا ومنتجات مميزة</p><div class="social" id="social"></div></div><div class="sectionTitle"><h2>منتجاتنا</h2><span class="muted" id="productCount"></span></div><input class="search" id="search" placeholder="ابحث في المنتجات أو التصنيفات"><div class="grid" id="products"></div></section>
 <section id="cartPage" class="hidden"><h2>سلة المشتريات</h2><div class="panel" id="cartItems"></div><div class="panel"><div class="totals"><span>مجموع المنتجات</span><span id="cartSubtotal"></span></div><div class="totals"><span>التوصيل</span><span id="cartDelivery"></span></div><div class="totals"><span>الإجمالي</span><span id="cartTotal"></span></div><button id="checkoutBtn">متابعة إلى تفاصيل التوصيل</button></div></section>
@@ -438,7 +422,7 @@ body.admin-mode #categoryDialog{background:var(--nl-card);color:var(--nl-ink);bo
         <button type="button" data-tab="catalog" title="المنتجات" aria-label="المنتجات"><span class="navIcon">▣</span><span>المنتجات</span></button>
         <button type="button" data-tab="banners" title="إعلانات المتجر" aria-label="إعلانات المتجر"><span class="navIcon">▧</span><span>إعلانات المتجر</span></button>
         <button type="button" data-tab="orders" title="الطلبات" aria-label="الطلبات"><span class="navIcon">▤</span><span>الطلبات</span></button>
-        <button type="button" data-tab="monitor" title="مراقبة الزوار والإحصائيات" aria-label="مراقبة الزوار والإحصائيات"><span class="navIcon">▥</span><span>الزوار</span></button><button type="button" data-tab="settings" title="إعدادات المتجر" aria-label="إعدادات المتجر"><span class="navIcon">⚙</span><span>إعدادات المتجر</span></button>
+        <button type="button" data-tab="monitor" title="إحصائيات الزيارات" aria-label="إحصائيات الزيارات"><span class="navIcon">▥</span><span>الزوار</span></button><button type="button" data-tab="settings" title="إعدادات المتجر" aria-label="إعدادات المتجر"><span class="navIcon">⚙</span><span>إعدادات المتجر</span></button>
       </nav>
       <div class="sidebarBottom"><span class="onlineDot"></span> متصل بنظام إدارة المتجر</div>
     </aside>
@@ -449,27 +433,7 @@ body.admin-mode #categoryDialog{background:var(--nl-card);color:var(--nl-ink);bo
         <div class="topbarTools"><span id="adminCurrentDate" class="currentDate"></span><button type="button" id="ebdaaNeonTheme" aria-label="تبديل لون لوحة التحكم" title="الوضع النهاري والليلي">☀ مظهر</button><button type="button" class="addProductQuick" id="refreshAdminPage" title="تحديث الصفحة">↻ تحديث</button><button type="button" class="addProductQuick" id="quickAddProduct">＋ إضافة منتج</button><button class="logoutButton" id="logout">تسجيل الخروج</button></div>
       </div>
       <div class="adminPanels">
-      <section class="hidden" id="monitorTab" dir="rtl">
-<div class="vaHead"><div><small>الإبداع • مركز التحليلات</small><h2>مراقبة الزوار والإحصائيات</h2><span id="vaStatus" role="status"></span></div><button id="vaCSV">تصدير CSV ↓</button></div>
-<div class="vaFlex">
-<label>من <input type="date" id="vaFrom"></label><label>إلى <input type="date" id="vaTo"></label>
-<select id="vaSource" aria-label="مصدر الزيارة"></select><select id="vaDevice" aria-label="الجهاز"></select>
-<select id="vaPeriod" aria-label="الفترة"><option value="1">يومي</option><option value="7">أسبوعي</option><option value="30">شهري</option></select>
-<button id="vaLoad">تحديث</button></div>
-<small>بتوقيت بغداد • الجلسات الموافِقة فقط • السلة متروكة بعد 30 دقيقة من الانقطاع • المباشر حسب المصدر والجهاز بصرف النظر عن التاريخ</small>
-<div id="vaStats"></div>
-<div class="vaBox"><h3>حركة الزيارات والطلبات</h3><div id="vaTrend"></div><output id="vaPoint"></output></div>
-<div class="vaBox"><h3>الزوار الآن</h3><div id="vaLive"></div></div>
-<div class="vaBox"><h3>مسارات الجلسات</h3><small>آخر صفحة ظاهرة هي آخر مرحلة مسجلة. إعادة رمزية دون تصوير الشاشة.</small><div id="vaRows"></div><div class="vaFlex"><button id="vaPrev">السابق</button><span id="vaNum"></span><button id="vaNext">التالي</button></div></div>
-<div class="vaPair"><div class="vaBox"><h3>الأكثر مشاهدة</h3><div id="vaViews"></div></div><div class="vaBox"><h3>الأكثر إضافة للسلة</h3><div id="vaAdds"></div></div></div>
-<div class="vaBox"><h3>نتائج المصادر</h3><div id="vaSources"></div><h3>الحملات الإعلانية</h3><small>التكلفة بالدينار العراقي لكل الأجهزة. اختر كل الأجهزة للمقارنة مع كامل الإنفاق. أدخل مصروف يوم محدد أو حدّثه بالضغط على تكلفة الحملة.</small><div id="vaCampaigns"></div></div>
-<div class="vaBox"><div class="vaFlex"><h3>الخريطة الحرارية</h3><select id="vaArea" aria-label="صفحة الخريطة"><option value="shop">المتجر</option><option value="product">المنتج</option><option value="cart">السلة</option></select><button id="vaHeat">عرض الخريطة</button></div>
-<small>مواقع نسبية داخل الشاشة • الذهبي ثم الأحمر للأماكن الأكثر نقراً • تتوفر أثناء مدة الاحتفاظ</small>
-<div class="vaPair"><div id="vaMap"></div><div id="vaHits"></div></div></div>
-<div class="vaBox"><div class="vaFlex"><label>الاحتفاظ بالتسجيلات بالأيام <input id="vaDays" type="number" min="1" max="365"></label><button id="vaKeep">حفظ المدة</button></div><small>الحذف عبر مهمة Supabase Cron. لا يشمل ملخصات الإحصائيات.</small></div>
-<dialog id="vaPlayer"><button id="vaClose">إغلاق ×</button><h3 id="vaTitle"></h3><div id="vaScene"><div id="vaStage"></div><div id="vaDot"></div></div><p id="vaAction"></p><input type="range" id="vaSeek" min="0" step="100" aria-label="موضع التسجيل"><div class="vaFlex"><button id="vaPlay">تشغيل</button><button id="vaBack">−5 ث</button><button id="vaForward">+5 ث</button><span id="vaTime"></span></div></dialog>
-</section>
-<div id="overviewTab"><div class="overviewWelcome"><div><span class="eyebrow">لوحة متابعة المتجر</span><h2>كل تفاصيل متجرك بمكان واحد</h2><p>تابع المنتجات والطلبات والتحويلات وأجور التوصيل أولاً بأول.</p></div></div><div class="metrics" id="metrics"></div><section id="visitorSection" style="margin:20px 0" aria-label="إحصائيات زوار المتجر"><h2>إحصائيات زوار المتجر</h2><p id="visitorStatus" role="status">جاري تحميل الإحصائيات...</p><div class="metrics" id="visitorMetrics"></div><h3>حركة الزوار خلال آخر 7 أيام</h3><div id="visitorChart" style="display:grid;gap:8px"></div><p style="font-size:12px;opacity:.75">الزوار تقدير حسب المتصفح والجهاز، والمتواجدون الآن خلال آخر دقيقتين.</p></section>
+      <section class="hidden" id="monitorTab" dir="rtl"><h2>إحصائيات الزيارات</h2><p>عدد مرات فتح المتجر، بما فيها إعادة تحميل الصفحة. لا يحدّد عدد الأشخاص.</p><p id="vaStatus"></p><div id="vaStats"></div><h3>آخر 7 أيام</h3><div id="vaTrend"></div><button id="vaCSV" type="button">تصدير CSV</button></section><div id="overviewTab"><div class="overviewWelcome"><div><span class="eyebrow">لوحة متابعة المتجر</span><h2>كل تفاصيل متجرك بمكان واحد</h2><p>تابع المنتجات والطلبات والتحويلات وأجور التوصيل أولاً بأول.</p></div></div><div class="metrics" id="metrics"></div><section id="visitorSection" style="margin:20px 0"><h2>مرات فتح المتجر</h2><p id="visitorStatus"></p><div class="metrics" id="visitorMetrics"></div><h3>آخر 7 أيام</h3><div id="visitorChart"></div><p>يشمل العدّ إعادة تحميل الصفحة.</p></section>
       <div class="dashboardLower"><div class="panel chartPanel"><div class="panelHeading"><div><h3>حركة الطلبات خلال 7 أيام</h3><p class="muted">قيمة الطلبات غير الملغية بالدينار العراقي</p></div></div><div id="weeklyChart" class="weeklyChart" aria-label="رسم الطلبات الأسبوعية"></div></div><div class="panel recentPanel"><div class="panelHeading"><div><h3>آخر الطلبات</h3><p class="muted">اضغط على الطلب حتى تفتح تفاصيله مباشرة</p></div><button type="button" id="allOrdersQuick" class="textAction">عرض الكل ←</button></div><div id="recentOrders"></div></div></div></div><div id="catalogTab" class="hidden"><details class="panel" id="catManager"><summary>إدارة التصنيفات</summary>
 <button type="button" class="small soft" id="manageAdd">+ صنف جديد</button>
 <div id="categoryRows"></div></details><div role="status" id="catStatus"></div><div class="panel"><h3 id="productFormTitle">إضافة منتج</h3><form id="productForm" class="formGrid"><input type="hidden" name="id"><label class="field">اسم المنتج<input name="name" required maxlength="150"></label><label class="field">السعر الأصلي بالدينار<input name="original_price" type="number" min="0" max="100000000" step="1" required></label><label class="field">نسبة الخصم %<input name="discount_percent" type="number" min="0" max="99" step="1" value="0" required></label><label class="field">السعر النهائي بعد الخصم<input name="price" type="number" min="0" max="100000000" step="1" readonly required></label><div class="field full"><div id="discountPreview" class="notice" aria-live="polite">أدخل السعر الأصلي ونسبة الخصم، والسعر النهائي ينحسب تلقائياً.</div></div><div class="catPicker"><label class="field">التصنيف<select name="category" required><option value="">اختر التصنيف</option></select></label>
@@ -1418,7 +1382,7 @@ $('settingsForm').onsubmit=async e=>{e.preventDefault();const f=e.target,record=
 let banners=[],payments=[],paymentSettingsAdmin={enabled:false,provider_name:'ماستر كارد الرافدين',recipient_name:'',transfer_details:''};
 const defaultTab=tab;
 tab=function(t){
-  const meta={monitor:['مراقبة الزوار والإحصائيات','حركة التصفح ونتائج الحملات'],overview:['نظرة عامة','أهلاً بيك، هاي آخر حركة متجرك'],catalog:['المنتجات','إدارة صور المنتجات والأسعار والحالة'],banners:['إعلانات المتجر','رتّب صور السلايدر وأضف إعلانات جديدة'],orders:['الطلبات','تابع الطلبات والتوصيل والتحويلات'],settings:['إعدادات المتجر','عدّل معلومات المتجر ووسائل الدفع']};
+  const meta={monitor:['إحصائيات الزيارات','مرات فتح المتجر حسب اليوم'],overview:['نظرة عامة','أهلاً بيك، هاي آخر حركة متجرك'],catalog:['المنتجات','إدارة صور المنتجات والأسعار والحالة'],banners:['إعلانات المتجر','رتّب صور السلايدر وأضف إعلانات جديدة'],orders:['الطلبات','تابع الطلبات والتوصيل والتحويلات'],settings:['إعدادات المتجر','عدّل معلومات المتجر ووسائل الدفع']};
   for(const k of ['overview','catalog','banners','orders','settings','monitor'])$(k+'Tab').classList.toggle('hidden',k!==t);
   document.querySelectorAll('.adminNav [data-tab]').forEach(b=>{b.classList.toggle('navActive',b.dataset.tab===t);if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const [title,subtitle]=meta[t]||meta.overview;
@@ -1722,240 +1686,55 @@ if(ebdaaPasswordRecoveryActive){
   }).catch(()=>{ebdaaPasswordRecoveryActive=false;ebdaaSetRecoveryView('request')});
 }else checkAuth();
 
-let visitorStatsBusy=false;
+ $('refreshAdminPage').addEventListener('click',()=>window.location.reload());
+// Only calendar dates and aggregate page opens are available to this panel.
+let dailyOpens=[],countBusy=false;
 async function refreshVisitorStats(){
- const section=$('visitorSection');
- if(!isAdmin || $('adminContent').classList.contains('hidden')){$('visitorMetrics').replaceChildren();$('visitorChart').replaceChildren();return;}
- if(!db || visitorStatsBusy || document.hidden || $('overviewTab').classList.contains('hidden'))return;
- visitorStatsBusy=true;
+ const overview=$('visitorMetrics');
+ if(!isAdmin||$('adminContent').classList.contains('hidden')){
+  dailyOpens=[]; $('vaStats').replaceChildren();$('vaTrend').replaceChildren();
+  overview?.replaceChildren();$('visitorChart')?.replaceChildren();return;
+ }
+ if(countBusy||!db||document.hidden||($('monitorTab').classList.contains('hidden')&&(!overview||$('overviewTab').classList.contains('hidden'))))return;
+ countBusy=true;
+ const status=t=>{for(const id of ['vaStatus','visitorStatus'])if($(id))$(id).textContent=t};
  try{
- const {data,error}=await db.rpc('store_visitor_stats');
- if(!isAdmin || $('adminContent').classList.contains('hidden'))return;
- if(error || !data)throw error||new Error('No data');
- const cards=[['total','إجمالي الزوار'],['active','المتواجدون الآن'],['today','زوار اليوم'],['week','آخر 7 أيام'],['month','الشهر الحالي']];
- $('visitorMetrics').replaceChildren(...cards.map(([key,label])=>{const card=node('div');card.className='metric';const title=node('div',label);title.className='metricTitle';const value=node('strong',Number(data[key]).toLocaleString('ar-IQ-u-nu-latn'));value.style.fontSize='28px';card.append(title,value);return card;}));
- const daily=data.daily||[],max=Math.max(1,...daily.map(x=>Number(x.count)));
- $('visitorChart').replaceChildren(...daily.map(x=>{const row=node('div');row.style.cssText='display:grid;grid-template-columns:100px 1fr 45px;gap:8px;align-items:center';const track=node('div');track.style.cssText='height:12px;background:rgba(128,128,128,.18);border-radius:8px;overflow:hidden';const bar=node('div');bar.style.cssText='height:100%;background:#18bfa5;border-radius:8px;width:'+(100*Number(x.count)/max)+'%';track.append(bar);row.append(node('span',x.day),track,node('span',String(x.count)));return row;}));
- $('visitorStatus').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-IQ-u-nu-latn',{timeZone:'Asia/Baghdad'});
- }catch(e){$('visitorStatus').textContent='تعذر تحديث الإحصائيات؛ تحقق من تثبيت SQL والاتصال.';}finally{visitorStatsBusy=false;}
+  const {data,error}=await db.rpc('eb_open_totals');
+  if(!isAdmin||$('adminContent').classList.contains('hidden'))return;
+  if(error||!data)throw Error();
+  const {today,daily}=data;
+  dailyOpens=daily;
+  const dateAgo=n=>new Date(Date.parse(today)-n*86400000).toISOString().slice(0,10);
+  const sum=from=>daily.reduce((v,[d,n])=>v+(d>=from?Number(n):0),0);
+  const metrics=[['اليوم',sum(today)],['آخر 7 أيام',sum(dateAgo(6))],['الشهر الحالي',sum(today.slice(0,7))],['الإجمالي',sum('')]];
+  const week=Array.from({length:7},(_,i)=>dateAgo(6-i)).map(d=>[d,daily.find(x=>x[0]===d)?.[1]||0]);
+  const max=Math.max(1,...week.map(x=>x[1]));
+  for(const [cards,chart] of [[$('vaStats'),$('vaTrend')],[overview,$('visitorChart')]]){
+   if(!cards)continue;
+   cards.replaceChildren(...metrics.map(([title,n])=>{
+    const box=document.createElement('div');box.className='metric';box.append(title);
+    const b=document.createElement('strong');b.textContent=n.toLocaleString('en-US');b.style.display='block';box.append(b);return box;
+   }));
+   chart.replaceChildren(...week.map(([date,n])=>{
+    const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;align-items:center;margin:8px 0';
+    const bar=document.createElement('progress');bar.max=max;bar.value=n;bar.style.cssText='min-width:0;flex:1;accent-color:#e7ad42';
+    row.append(date,bar,String(n));return row;
+   }));
+  }
+  status('بتوقيت بغداد • '+new Date().toLocaleTimeString('ar-IQ'));
+ }catch{status('تعذّر تحديث العدّاد. تحقق من تثبيت SQL والاتصال.')}
+ finally{countBusy=false}
 }
-$('refreshAdminPage').addEventListener('click',()=>window.location.reload());
+$('vaCSV').onclick=()=>{
+ if(!isAdmin)return;
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['\ufeffالتاريخ,مرات الفتح\r\n'+dailyOpens.map(x=>x.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ link.download='opens.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+document.querySelector('[data-tab=monitor]').addEventListener('click',refreshVisitorStats);
 setInterval(refreshVisitorStats,30000);
 document.addEventListener('visibilitychange',refreshVisitorStats);
-
-function setupVisits(){
- const el=k=>$('va'+k),root=$('monitorTab');
- const sources={direct:'مباشر',tiktok:'تيك توك',instagram:'إنستغرام',facebook:'فيسبوك',other:'أخرى'};
- const devices={mobile:'موبايل',desktop:'حاسوب',tablet:'تابلت'};
- const pages={shop:'المتجر',checkout:'إتمام الطلب',cart:'السلة',done:'تأكيد الطلب',product:'المنتج'};
- const actions={click:'نقرة',scroll:'تمرير',page:'انتقال',filter:'تصفية',add:'إضافة للسلة',order:'تم حفظ الطلب',view:'مشاهدة',basket:'تحديث السلة',exit:'مغادرة الشاشة',resume:'عودة',wa:'واتساب'};
- const buttons={photo:'صورة المنتج',favorite:'المفضلة',category:'التصنيفات',cart:'السلة',wa:'واتساب',next:'متابعة',gallery:'المعرض',button:'زر آخر',area:'مساحة أخرى'};
- for(const [key,map,title] of [['Source',sources,'كل المصادر'],['Device',devices,'كل الأجهزة']]){
-  el(key).add(new Option(title,''));
-  for(const [k,name] of Object.entries(map))el(key).add(new Option(name,k));
- }
- const day=t=>new Date(+new Date(t)+10800000).toISOString().slice(0,10);
- const date=t=>day(t)+' '+new Date(+new Date(t)+10800000).toISOString().slice(11,16);
- const duration=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
- const name=id=>products.find(p=>String(p.id)===String(id))?.name||'#'+id;
- const fmt=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
- const active=()=>isAdmin&&!document.hidden&&!root.classList.contains('hidden')&&!$('adminContent').classList.contains('hidden')&&root.getClientRects().length;
- const live=r=>r.online&&Date.now()-Date.parse(r.seen)<45000;
- let rows=[],costs=[],page=0,revision=0,csv=[],liveCount=0,playing,filter={},running=false;
- el('To').value=day(Date.now());el('From').value=day(Date.now()-6*86400000);
- function make(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n}
- function btn(label,fn){const b=make('button',label);b.type='button';b.onclick=fn;return b}
- function table(key,head,data){
-  const container=el(key);container.style.overflow='auto';container.replaceChildren();
-  if(!data.length){container.textContent='لا توجد بيانات لهذه الفترة';return}
-  const t=make('table');
-  for(const [i,line] of [head,...data].entries()){
-   const tr=t.insertRow();
-   for(const x of line){const c=make(i?'td':'th');c.append(x??'—');tr.append(c)}
-  }
-  container.append(t);
- }
- async function api(op,args={}){
-  if(!isAdmin)throw Error();
-  const {data,error}=await db.rpc('eb_visit_admin',{op,args});
-  if(error||!isAdmin)throw Error();
-  return data;
- }
- async function all(op,args){
-  const out=[];
-  while(true){
-   const batch=await api(op,{...args,skip:out.length});
-   out.push(...batch);if(batch.length<500)return out;
-  }
- }
- const sum=(a,f)=>a.reduce((v,r)=>v+Number(f(r)),0);
- function group(a,key){
-  const m=new Map();
-  for(const r of a){const k=key(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}
-  return [...m];
- }
- function rankings(key,field){
-  const m=new Map();
-  for(const r of rows)for(const [id,n] of Object.entries(r[field]))m.set(id,(m.get(id)||0)+n);
-  const data=[...m].sort((a,b)=>b[1]-a[1]).map(([id,n])=>[name(id),n]);
-  table(key,['المنتج','العدد'],data.slice(0,15));csv.push([field],...data);
- }
- function sessions(key,list){
-  table(key,['الحالة','الجلسة','البداية','المصدر','الجهاز','الصفحة','السلة','وصل للدفع','المدة','المسار'],list.map(r=>{
-   const s=make('span',live(r)?'● نشط':'● غير متصل');s.className=live(r)?'vaOn':'vaOff';
-   return [s,r.sid.slice(0,8),date(r.started),sources[r.source],devices[r.device]+' • '+r.browser,pages[r.page]+(r.product?' • '+name(r.product):''),r.basket.map(name).join('، ')||'—',r.checkout?'نعم':'—',duration(r.seconds),btn('إعادة',()=>replay(r))];
-  }));
- }
- function paginate(){
-  page=Math.min(page,Math.max(0,Math.ceil(rows.length/20)-1));
-  sessions('Rows',rows.slice(page*20,page*20+20));
-  el('Num').textContent=page+1;el('Prev').disabled=!page;el('Next').disabled=(page+1)*20>=rows.length;
- }
- el('Prev').onclick=()=>{page--;paginate()};el('Next').onclick=()=>{page++;paginate()};
- function period(r){
-  const d=day(r.started),span=+el('Period').value;
-  if(span===30)return d.slice(0,7);
-  return span===7?day(Date.parse(d)-new Date(d).getUTCDay()*86400000):d;
- }
- function draw(){
-  const n=rows.length,orders=sum(rows,r=>r.orders),converted=rows.filter(r=>r.orders).length;
-  const stats=[['متصل الآن',liveCount],['الزيارات',n],['متصفحات فريدة',new Set(rows.map(r=>r.visitor)).size],['مشاهدات المنتجات',sum(rows,r=>sum(Object.values(r.views),x=>x))],['نقرات واتساب',sum(rows,r=>r.wa)],['سلات متروكة',rows.filter(r=>r.basket.length&&Date.now()-Date.parse(r.seen)>1800000).length],['طلبات محفوظة',orders],['تحويل الجلسات',fmt(100*converted/(n||1))+'%'],['متوسط التصفح',duration(sum(rows,r=>r.seconds)/(n||1))]];
-  csv=[['من','إلى','المصدر','الجهاز'],[filter.from,filter.to,filter.source,filter.device],...stats];
-  el('Stats').replaceChildren(...stats.map(([title,value])=>{const d=make('div',title);d.append(make('b',value));return d}));
-  const trend=group(rows,period).reverse().map(([d,list])=>[d,list.length,sum(list,r=>r.orders)]);
-  csv.push(['الفترة','زيارات','طلبات'],...trend);
-  const max=trend.reduce((x,r)=>Math.max(x,r[1]),1);
-  el('Point').textContent=trend.length?'اختر عموداً لمعرفة التفاصيل':'لا توجد زيارات';
-  el('Trend').replaceChildren(...trend.map(([d,count,o])=>{
-   const b=btn('',()=>el('Point').textContent=b.title);
-   b.title=d+' • '+count+' زيارة • '+o+' طلب';const bar=make('i');bar.style.height=120*count/max+'px';b.append(count,bar,d.slice(5));return b;
-  }));
-  paginate();rankings('Views','views');rankings('Adds','adds');
-  for(const byCampaign of [false,true]){
-   const head=['المصدر',...(byCampaign?['الحملة']:[]),'الزيارات','الطلبات','المصروف د.ع','للزيارة','للطلب'];
-   const data=group(rows,r=>r.source+(byCampaign?':'+r.campaign:'')).map(([,list])=>{
-    const {source,campaign}=list[0],o=sum(list,r=>r.orders);
-    const spent=costs.filter(c=>c.source===source&&(!byCampaign||c.campaign===campaign));
-    const cost=sum(spent,c=>c.amount),val=spent.length?fmt(cost):'—';
-    return [sources[source],...(byCampaign?[campaign||'بدون حملة']:[]),list.length,o,byCampaign?btn(val+' ✎',()=>editCost(source,campaign)):val,spent.length?fmt(cost/list.length):'—',spent.length&&o?fmt(cost/o):'—'];
-   });
-   table(byCampaign?'Campaigns':'Sources',head,data);csv.push(head,...data.map(line=>line.map(x=>x instanceof Node?x.textContent:x)));
-  }
- }
- async function editCost(source,campaign){
-  const d=prompt('تاريخ المصروف ضمن الفترة بصيغة YYYY-MM-DD',filter.to);
-  if(!d||!/^\d{4}-\d\d-\d\d$/.test(d)||d<filter.from||d>filter.to)return;
-  const amount=prompt('إجمالي تكلفة اليوم بالدينار',costs.find(c=>c.day===d&&c.source===source&&c.campaign===campaign)?.amount??0);
-  if(!amount?.trim()||!Number.isFinite(+amount)||+amount<0)return;
-  try{await api('cost',{source,campaign,day:d,amount:+amount});refresh()}catch{alert('تعذر حفظ المصروف')}
- }
- el('Keep').onclick=async()=>{
-  if(!el('Days').value||!el('Days').reportValidity()||!confirm('تطبيق المدة الجديدة؟ ستُحذف التسجيلات الأقدم عند التنظيف.'))return;
-  try{await api('days',{days:+el('Days').value});alert('تم الحفظ')}catch{alert('تعذر الحفظ')}
- };
- el('CSV').onclick=()=>{
-  const text=csv.map(row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');
-  const a=make('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));a.download='ebdaa-'+filter.to+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
- };
- async function refresh(mode='full'){
-  if(!active()||running&&mode!=='full')return;
-  const token=++revision;running=true;
-  try{
-   if(mode==='full'){
-    filter={from:el('From').value,to:el('To').value,source:el('Source').value,device:el('Device').value};
-    page=0;el('Map').replaceChildren();el('Hits').replaceChildren();
-    if(!filter.from||!filter.to||filter.from>filter.to){rows=[];costs=[];draw();el('Status').textContent='تحقق من التواريخ';return}
-   }
-   const match=r=>(!filter.source||r.source===filter.source)&&(!filter.device||r.device===filter.device);
-   const list=await all('live',{});
-   if(token!==revision||!active())return;
-   const online=list.filter(match);liveCount=online.length;sessions('Live',online);
-   if(mode!=='live'){
-    const [history,settings]=await Promise.all([all('list',filter),api('settings',filter)]);
-    if(token!==revision||!active())return;
-    rows=history.filter(match).reverse();costs=settings.costs;
-    if(mode==='full'||!el('Days').value)el('Days').value=settings.days;
-    draw();
-   }else if(el('Stats').firstChild){el('Stats').querySelector('b').textContent=liveCount;if(csv.length)csv[2][1]=liveCount}
-   el('Status').textContent='تحديث المباشر • '+new Date().toLocaleTimeString('ar-IQ');
-  }catch{el('Status').textContent='تعذر جلب البيانات. تحقق من صلاحيات الإدارة وتثبيت SQL.'}
-  finally{if(token===revision)running=false}
- }
- for(const key of ['From','To','Device','Source','Period'])el(key).onchange=()=>refresh();
- el('Load').onclick=()=>refresh();
- document.querySelector('[data-tab=monitor]').addEventListener('click',()=>refresh());
- let cycle=0;setInterval(()=>refresh(++cycle%6?'live':'history'),5000);
- async function events(args){return (await all('events',args)).flatMap(r=>r.events)}
- el('Heat').onclick=async()=>{
-  const area=el('Area').value,snapshot=filter;
-  el('Map').textContent='جارٍ التحميل…';el('Hits').replaceChildren();
-  try{
-   const list=(await events(snapshot)).filter(e=>e[2]===area);
-   if(area!==el('Area').value||snapshot!==filter||!active())return;
-   const clicks=list.filter(e=>e[1]==='click');
-   const canvas=make('canvas');canvas.width=400;canvas.height=filter.device==='desktop'?240:540;
-   const c=canvas.getContext('2d');c.strokeStyle='#243553';
-   for(let i=0;i<10;i++)for(let j=0;j<10;j++)c.strokeRect(i*40,j*canvas.height/10,40,canvas.height/10);
-   const bins=group(clicks,e=>Math.floor(e[4]/4)+':'+Math.floor(e[5]/4));
-   const max=Math.max(1,...bins.map(([,a])=>a.length));
-   for(const [,a] of bins){
-    const x=a[0][4]*4,y=a[0][5]*canvas.height/100,g=c.createRadialGradient(x,y,1,x,y,30);
-    g.addColorStop(0,a.length/max>.65?'#ff5733':'#ffd464');g.addColorStop(1,'#ffbe3600');c.fillStyle=g;c.fillRect(x-30,y-30,60,60);
-   }
-   el('Map').replaceChildren(clicks.length?canvas:'لا توجد نقرات');
-   const rank=f=>group(clicks,f).filter(([k])=>k).map(([k,a])=>[k,a.length]).sort((a,b)=>b[1]-a[1]);
-   table('Hits',['العنصر','نقرات'],[...rank(e=>buttons[e[7]]),...rank(e=>e[3]&&name(e[3])).slice(0,10)]);
-   if(area==='shop'){
-    const depth=rows.map(r=>r.depth);
-    for(const n of [25,50,75,95]){
-     const label=make('p','وصل إلى '+n+'٪ من الصفحة • '+depth.filter(d=>d>=n).length+' جلسة');const bar=make('progress');
-     bar.max=depth.length||1;bar.value=depth.filter(d=>d>=n).length;label.append(' ',bar);el('Hits').append(label);
-    }
-   }
-  }catch{el('Map').textContent='تعذّر تحميل الخريطة'}
- };
- el('Area').onchange=()=>el('Heat').click();
- const dialog=el('Player'),seek=el('Seek');
- function stop(){clearInterval(playing);playing=null;el('Play').textContent='تشغيل'}
- dialog.onclose=stop;el('Close').onclick=()=>dialog.close();
- async function replay(r){
-  const d=day(r.started);
-  let list;
-  try{list=await events({sid:r.sid,from:d,to:d})}catch{return alert('تعذر تحميل الجلسة')}
-  if(!active()||dialog.open)return;
-  if(!list.length)return alert('لا تتوفر أحداث لهذه الجلسة أو انتهت مدة الاحتفاظ');
-  el('Title').textContent=date(r.started)+' • '+sources[r.source]+' • '+devices[r.device]+' • '+pages[r.page];
-  const end=Math.max(100,r.seconds*1000,list.at(-1)[0]);seek.max=end;
-  function move(t){
-   t=Math.max(0,Math.min(end,t));seek.value=t;
-   const e=list.findLast(x=>x[0]<=t)||list[0],stage=el('Stage'),dot=el('Dot');
-   stage.replaceChildren(pages[e[2]]+(e[3]?' • '+name(e[3]):''));
-   if(e[2]==='shop'){
-    stage.append(make('br'));
-    for(let i=0;i<8;i++){const tile=make('div',i===2&&e[3]?name(e[3]):'◇');tile.style.transform='translateY(-'+e[6]*1.6+'px)';stage.append(tile)}
-   }else stage.append(make('div',e[2]==='product'?name(e[3]):'تفاصيل محجوبة'));
-   const hit=list.findLast(x=>x[1]==='click'&&x[0]<=t&&t-x[0]<600);
-   dot.hidden=!hit;if(hit){dot.style.left=hit[4]+'%';dot.style.top=hit[5]+'%'}
-   el('Action').textContent=actions[e[1]]+' '+(buttons[e[7]]||'')+(e[2]==='shop'?' • عمق '+e[6]+'٪':'');
-   el('Time').textContent=duration(t/1000)+' / '+duration(end/1000);
-   if(t>=end)stop();
-  }
-  seek.oninput=()=>move(+seek.value);el('Back').onclick=()=>move(+seek.value-5000);el('Forward').onclick=()=>move(+seek.value+5000);
-  el('Play').onclick=()=>{
-   if(playing)return stop();
-   if(+seek.value>=end)move(0);
-   el('Play').textContent='إيقاف';playing=setInterval(()=>move(+seek.value+100),100);
-  };
-  move(0);dialog.showModal();
- }
- new MutationObserver(()=>{
-  if(!isAdmin||$('adminContent').classList.contains('hidden')){
-   revision++;running=false;dialog.close();rows=[];csv=[];costs=[];
-   for(const k of ['Stats','Trend','Live','Rows','Views','Adds','Campaigns','Sources','Hits','Map','Stage','Title','Point','Action'])el(k).replaceChildren();
-  }
- }).observe($('adminContent'),{attributes:true,attributeFilter:['class']});
-}
-setupVisits();
+new MutationObserver(refreshVisitorStats).observe($('adminContent'),{attributes:true,attributeFilter:['class']});
 </script><script>
 /* This script only remembers the UI palette; store data, login and push logic are untouched. */
 (()=>{const key='ebdaa_neon_panel_theme';const body=document.body;const btn=document.getElementById('ebdaaNeonTheme');
